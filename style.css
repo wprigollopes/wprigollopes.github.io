@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Nunito:wght@400;700&display=swap");
+
+:root {
+  --ink: #1d1b3a;
+  --paper: #fffdf5;
+  --grid: #dfe9ff;
+  --yellow: #ffd23f;
+  --pink: #ff5d8f;
+  --blue: #3bceac;
+  --purple: #7b5cff;
+  --orange: #ff8c42;
+}
+
+* { box-sizing: border-box; }
+
+/* Bilingual toggle: everything tagged lang="en" or lang="pt" inside body is shown per data-lang */
+html[data-lang="pt"] body [lang="en"],
+html[data-lang="en"] body [lang="pt"] { display: none !important; }
+
+body {
+  margin: 0;
+  font: 18px/1.6 "Nunito", system-ui, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* graph paper, like a lab notebook */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+h1, h2, h3, .logo { font-family: "Baloo 2", cursive; line-height: 1.1; }
+a { color: var(--purple); font-weight: 700; }
+img { max-width: 100%; border-radius: 12px; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- header ---------- */
+header {
+  background: var(--ink);
+  color: #fff;
+  border-bottom: 6px solid var(--yellow);
+}
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 12px; }
+header nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+header a { color: #fff; text-decoration: none; }
+header a:hover { color: var(--yellow); }
+.logo { font-size: 1.5rem; color: #fff; text-decoration: none; }
+
+.lang-btn {
+  font: 800 0.9rem "Baloo 2", cursive;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px solid #fff;
+  border-radius: 999px;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+
+/* ---------- hero ---------- */
+.hero { text-align: center; padding: 56px 0 24px; }
+.hero h1 {
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  margin: 0;
+  color: var(--pink);
+  text-shadow: 4px 4px 0 var(--ink);
+  -webkit-text-stroke: 2px var(--ink);
+  transform: rotate(-2deg);
+}
+.hero .sub { font-size: 1.25rem; max-width: 640px; margin: 18px auto; }
+
+.bulb {
+  font-size: 5rem;
+  background: none;
+  border: 0;
+  display: inline-block;
+  animation: blink 2.4s infinite;
+  cursor: pointer;
+  user-select: none;
+}
+@keyframes blink {
+  0%, 60%, 100% { filter: drop-shadow(0 0 0 transparent); transform: scale(1); }
+  70% { filter: drop-shadow(0 0 24px var(--yellow)); transform: scale(1.15) rotate(8deg); }
+}
+
+/* ---------- cards & stickers ---------- */
+.card {
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.team .card { margin: 0; text-align: center; transition: transform .2s; }
+.team .card:nth-child(1) { transform: rotate(-2deg); background: #fff4c2; }
+.team .card:nth-child(2) { transform: rotate(1.5deg); background: #ffe0ea; }
+.team .card:nth-child(3) { transform: rotate(-1deg); background: #d9fff5; }
+.team .card:hover { transform: rotate(0) scale(1.04); }
+.team .emoji { font-size: 3rem; }
+.team h3 { margin: 6px 0; font-size: 1.4rem; }
+
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.cat {
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.cat span { display: block; font-size: 2.6rem; }
+.cat.el { background: var(--yellow); }
+.cat.me { background: var(--blue); }
+.cat.qu { background: var(--pink); color: #fff; }
+.cat.re { background: var(--orange); }
+
+/* ---------- experiment list ---------- */
+.posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.post-card { display: block; text-decoration: none; color: inherit; margin: 0; transition: transform .15s; }
+.post-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+.post-card .num { font: 800 0.9rem "Baloo 2", cursive; color: var(--purple); }
+.post-card h3 { margin: 4px 0 8px; font-size: 1.4rem; }
+.post-card.soon { opacity: .7; border-style: dashed; }
+
+.tag {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0 10px;
+  margin: 2px 4px 2px 0;
+  background: var(--paper);
+}
+
+/* ---------- single experiment page ---------- */
+.experiment h1 { font-size: clamp(2rem, 6vw, 3.4rem); color: var(--purple); margin-bottom: 8px; }
+.meta { font-size: .95rem; opacity: .8; }
+.video { position: relative; aspect-ratio: 16 / 9; margin: 24px 0; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 3px solid var(--ink); border-radius: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.gallery figure { margin: 0; }
+.gallery figcaption { font-size: .9rem; text-align: center; }
+.box { border-left: 8px solid var(--yellow); background: #fff; padding: 12px 18px; border-radius: 0 12px 12px 0; margin: 20px 0; }
+.box.danger { border-color: var(--pink); }
+.box.science { border-color: var(--blue); }
+
+footer { text-align: center; padding: 40px 0; font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; }
+  .team .card, .post-card { transition: none; }
+}
