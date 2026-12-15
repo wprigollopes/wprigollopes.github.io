@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>#001 Luzinha que acende com botão — Pai, tive uma ideia!</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="../index.html">🛠️ William Prigol Lopes</a>
+      <nav>
+        <a href="index.html">💡 Pai, tive uma ideia!</a>
+        <button class="lang-btn" type="button"><span lang="pt">EN</span><span lang="en">PT</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap experiment">
+    <p class="meta">#001 · 2026-12-15 · <span class="tag">⚡ <span lang="pt">Eletrônica</span><span lang="en">Electronics</span></span></p>
+    <h1 lang="pt">Luzinha que acende com botão</h1>
+    <h1 lang="en">A little light that turns on with a button</h1>
+
+    <div class="box">
+      <p lang="pt">💡 <b>A ideia da Beatriz:</b> "Pai, tive uma ideia! E se a gente fizesse uma luzinha que acende quando eu aperto um botão?"</p>
+      <p lang="en">💡 <b>Beatriz's idea:</b> "Dad, I had an idea! What if we made a little light that turns on when I press a button?"</p>
+    </div>
+
+    <!-- Vídeo: troque esta caixa por
+         <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="YouTube video" allowfullscreen loading="lazy"></iframe></div> -->
+    <div class="box science">
+      <p lang="pt">📸🎬 <b>Fotos e vídeo em breve!</b></p>
+      <p lang="en">📸🎬 <b>Photos and video coming soon!</b></p>
+    </div>
+
+    <h2 lang="pt">🧰 Materiais</h2>
+    <h2 lang="en">🧰 Materials</h2>
+    <ul lang="pt">
+      <li>1 LED (a luzinha) — qualquer cor</li>
+      <li>1 resistor de 220 Ω (faixas vermelho, vermelho, marrom)</li>
+      <li>1 botão (push button)</li>
+      <li>2 pilhas AA num suporte (3 volts)</li>
+      <li>1 protoboard e alguns fios (jumpers)</li>
+    </ul>
+    <ul lang="en">
+      <li>1 LED (the little light) — any color</li>
+      <li>1 220 Ω resistor (bands red, red, brown)</li>
+      <li>1 push button</li>
+      <li>2 AA batteries in a holder (3 volts)</li>
+      <li>1 breadboard and a few jumper wires</li>
+    </ul>
+
+    <div class="box danger">
+      <p lang="pt">⚠️ <b>Segurança:</b> 3 volts de pilha não dão choque. Mas <b>nunca</b> ligue o LED sem o resistor: ele queima! E nunca brinque com a tomada da parede.</p>
+      <p lang="en">⚠️ <b>Safety:</b> 3 volts from batteries won't shock you. But <b>never</b> connect the LED without the resistor: it burns out! And never play with the wall outlet.</p>
+    </div>
+
+    <h2 lang="pt">🗺️ O circuito</h2>
+    <h2 lang="en">🗺️ The circuit</h2>
+    <!-- Desenho do circuito: pilha → botão → resistor → LED → volta pra pilha -->
+    <svg class="circuit" viewBox="0 0 520 260" role="img" aria-label="Pilha, botão, resistor e LED ligados em círculo / Battery, button, resistor and LED connected in a loop">
+      <rect x="40" y="40" width="440" height="180" rx="16" fill="none" stroke="#1d1b3a" stroke-width="5"/>
+      <!-- pilha -->
+      <rect x="10" y="95" width="60" height="70" rx="8" fill="#ffd23f" stroke="#1d1b3a" stroke-width="4"/>
+      <text x="40" y="122" text-anchor="middle" font-size="22" font-weight="800">+</text>
+      <text x="40" y="155" text-anchor="middle" font-size="22" font-weight="800">−</text>
+      <text x="40" y="190" text-anchor="middle" font-size="14">3V</text>
+      <!-- botão -->
+      <rect x="150" y="18" width="70" height="44" rx="10" fill="#ff5d8f" stroke="#1d1b3a" stroke-width="4"/>
+      <circle cx="185" cy="40" r="12" fill="#e53935" stroke="#1d1b3a" stroke-width="3"/>
+      <text x="185" y="88" text-anchor="middle" font-size="15" lang="pt">botão</text>
+      <text x="185" y="88" text-anchor="middle" font-size="15" lang="en">button</text>
+      <!-- resistor -->
+      <svg x="290" y="22" width="150" height="38"><use href="../decor.svg#resistor"/></svg>
+      <text x="365" y="88" text-anchor="middle" font-size="15">220 Ω</text>
+      <!-- LED -->
+      <svg x="440" y="100" width="80" height="120" style="color:#3bd16f" class="led"><use href="../decor.svg#led"/></svg>
+      <text x="400" y="200" text-anchor="middle" font-size="15">LED</text>
+    </svg>
+
+    <h2 lang="pt">🪜 Passo a passo</h2>
+    <h2 lang="en">🪜 Step by step</h2>
+    <ol lang="pt">
+      <li>Coloque o botão no meio da protoboard.</li>
+      <li>Ligue um lado do botão no <b>+</b> da pilha com um fio.</li>
+      <li>Ligue o outro lado do botão no resistor.</li>
+      <li>Ligue o resistor na <b>perna comprida</b> do LED (é o lado +).</li>
+      <li>Ligue a <b>perna curta</b> do LED no <b>−</b> da pilha.</li>
+      <li>Aperte o botão… e a luzinha acende! ✨</li>
+    </ol>
+    <ol lang="en">
+      <li>Put the button in the middle of the breadboard.</li>
+      <li>Connect one side of the button to the battery's <b>+</b> with a wire.</li>
+      <li>Connect the other side of the button to the resistor.</li>
+      <li>Connect the resistor to the LED's <b>long leg</b> (that's the + side).</li>
+      <li>Connect the LED's <b>short leg</b> to the battery's <b>−</b>.</li>
+      <li>Press the button… and the little light turns on! ✨</li>
+    </ol>
+
+    <div class="box science">
+      <h3 lang="pt">🔬 Por que funciona?</h3>
+      <h3 lang="en">🔬 Why does it work?</h3>
+      <p lang="pt">A eletricidade só anda se tiver um <b>caminho fechado</b>, um círculo que sai da pilha e volta pra ela: isso é um <b>circuito</b>. O botão é uma <b>pontezinha</b>: quando você aperta, a ponte fecha, a eletricidade passa e o LED acende. Quando solta, a ponte abre e tudo apaga.</p>
+      <p lang="pt">O <b>resistor</b> é como uma torneira meio fechada: deixa passar só um pouquinho de eletricidade, para o LED não queimar. E o LED só funciona de um jeito: se ficar ao contrário, ele não acende (mas não estraga).</p>
+      <p lang="en">Electricity only flows when there is a <b>closed path</b>, a loop that leaves the battery and comes back to it: that's a <b>circuit</b>. The button is a <b>little bridge</b>: when you press it, the bridge closes, electricity flows and the LED lights up. When you let go, the bridge opens and everything turns off.</p>
+      <p lang="en">The <b>resistor</b> is like a half-closed tap: it lets only a little electricity through, so the LED doesn't burn out. And the LED only works one way: if it's backwards, it won't light (but it won't break either).</p>
+    </div>
+
+    <h2 lang="pt">🤪 Se não acender…</h2>
+    <h2 lang="en">🤪 If it doesn't light up…</h2>
+    <ul lang="pt">
+      <li>Vire o LED ao contrário (a perna comprida vai no lado do +).</li>
+      <li>Confira se as pilhas não estão fracas.</li>
+      <li>Veja se os fios estão bem encaixados na protoboard.</li>
+    </ul>
+    <ul lang="en">
+      <li>Turn the LED around (the long leg goes to the + side).</li>
+      <li>Check that the batteries aren't weak.</li>
+      <li>Make sure the wires are pushed all the way into the breadboard.</li>
+    </ul>
+
+    <p><a href="index.html">← <span lang="pt">Todos os experimentos</span><span lang="en">All experiments</span></a></p>
+  </main>
+
+  <footer>💡 Pai, tive uma ideia! — Beatriz &amp; William</footer>
+</body>
+</html>
