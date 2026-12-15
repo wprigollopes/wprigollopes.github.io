@@ -102,7 +102,7 @@ header a:hover { color: var(--yellow); }
 .team .emoji { font-size: 3rem; }
 .team h3 { margin: 6px 0; font-size: 1.4rem; }
 
-.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
 .cat {
   border: 3px solid var(--ink);
   border-radius: 16px;
