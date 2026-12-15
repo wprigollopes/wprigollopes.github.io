@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Desenhos do site. A cor vem de "color" no CSS (currentColor). -->
+
+  <symbol id="gear" viewBox="-50 -50 100 100">
+    <g fill="currentColor" stroke="#1d1b3a" stroke-width="3">
+      <rect id="tooth" x="-8" y="-49" width="16" height="22" rx="3"/>
+      <use href="#tooth" transform="rotate(45)"/>
+      <use href="#tooth" transform="rotate(90)"/>
+      <use href="#tooth" transform="rotate(135)"/>
+      <use href="#tooth" transform="rotate(180)"/>
+      <use href="#tooth" transform="rotate(225)"/>
+      <use href="#tooth" transform="rotate(270)"/>
+      <use href="#tooth" transform="rotate(315)"/>
+      <circle r="34"/>
+    </g>
+    <circle r="12" fill="#fffdf5" stroke="#1d1b3a" stroke-width="3"/>
+  </symbol>
+
+  <!-- LED: perna comprida = + (ânodo), perna curta = − (cátodo) -->
+  <symbol id="led" viewBox="0 0 60 120">
+    <line x1="22" y1="70" x2="22" y2="118" stroke="#9aa0a6" stroke-width="4"/>
+    <line x1="38" y1="70" x2="38" y2="104" stroke="#9aa0a6" stroke-width="4"/>
+    <path d="M12 70 V30 a18 18 0 0 1 36 0 V70 Z" fill="currentColor" stroke="#1d1b3a" stroke-width="3"/>
+    <rect x="7" y="64" width="46" height="9" rx="2" fill="currentColor" stroke="#1d1b3a" stroke-width="3"/>
+    <path d="M20 32 a11 11 0 0 1 9 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>
+  </symbol>
+
+  <!-- Resistor de 1kΩ: marrom (1), preto (0), vermelho (×100), dourado (±5%) -->
+  <symbol id="resistor" viewBox="0 0 160 40">
+    <line x1="0" y1="20" x2="160" y2="20" stroke="#9aa0a6" stroke-width="4"/>
+    <rect x="35" y="5" width="90" height="30" rx="13" fill="#f1d3a1" stroke="#1d1b3a" stroke-width="3"/>
+    <rect x="50" y="6.5" width="7" height="27" fill="#8b4513"/>
+    <rect x="66" y="6.5" width="7" height="27" fill="#111"/>
+    <rect x="82" y="6.5" width="7" height="27" fill="#e53935"/>
+    <rect x="106" y="6.5" width="7" height="27" fill="#d4af37"/>
+  </symbol>
+</svg>
