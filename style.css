@@ -207,3 +207,33 @@ footer a { color: var(--yellow); }
   .bulb, .spin, .spin-back, .led { animation: none; }
   .team .card, .post-card { transition: none; }
 }
+
+/* ---------- brincadeiras (toys) ---------- */
+.toys { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+.toy {
+  font: inherit; color: inherit; cursor: pointer; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 190px;
+  transition: transform .15s;
+}
+.toy:hover { transform: translate(-3px, -3px); }
+.toy:active { transform: translate(3px, 3px); }
+.toy .big { font-size: 4rem; line-height: 1; transition: filter .4s; }
+.toy .out { min-height: 1.4em; font-weight: 700; color: var(--purple); }
+.gears .pair { display: flex; }
+.gears .pair svg { width: 70px; height: 70px; }
+.gears .pair svg + svg { margin-left: -8px; transform: rotate(22.5deg); } /* dentes encaixados */
+.gears.on .pair svg { animation: spin 2s linear infinite; }
+.gears.on .pair svg + svg { animation-direction: reverse; animation-delay: -.125s; } /* mantém o encaixe girando */
+.led-toy .led { width: 40px; height: 80px; transition: color .2s; }
+.boom .big { animation: boom .6s; }
+@keyframes boom {
+  20%, 60% { transform: translateX(-6px) rotate(-6deg); }
+  40%, 80% { transform: translateX(6px) rotate(6deg) scale(1.2); }
+}
+.volcano.boom::after { content: "🔥💥🔥"; position: absolute; font-size: 2rem; animation: erupt .9s forwards; pointer-events: none; }
+.volcano { position: relative; }
+@keyframes erupt { from { transform: translateY(0) scale(.4); opacity: 1; } to { transform: translateY(-110px) scale(1.4); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gears.on .pair svg, .boom .big, .volcano.boom::after { animation: none; }
+}
